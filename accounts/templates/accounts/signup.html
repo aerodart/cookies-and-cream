@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Caregiver Sign Up{% endblock %}
+
+{% block content %}
+<h1 class="mb-3">Caregiver Sign Up</h1>
+
+<form method="post">
+  {% csrf_token %}
+
+  {% if form.errors %}
+  <div class="alert alert-danger">
+    <strong>Signup failed.</strong> Please fix the errors below.
+  </div>
+{% endif %}
+
+
+  <div class="mb-3">
+    <label class="form-label">Username</label>
+    {{ form.username }}
+    {% for error in form.username.errors %}
+    <div class="text-danger small">{{ error }}</div>
+  {% endfor %}
+
+
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Password</label>
+    {{ form.password1 }}
+     {% for error in form.password1.errors %}
+    <div class="text-danger small">{{ error }}</div>
+  {% endfor %}
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Confirm Password</label>
+    {{ form.password2 }}
+     {% for error in form.password2.errors %}
+    <div class="text-danger small">{{ error }}</div>
+  {% endfor %}
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Individual Names</label>
+    {{ form.participant_names }}
+ {% for error in form.participant_names.errors %}
+    <div class="text-danger small">{{ error }}</div>
+  {% endfor %}
+    <div class="form-text">{{ form.participant_names.help_text }}</div>
+  </div>
+
+  <button class="btn btn-primary" type="submit">Create account</button>
+  <a class="btn btn-outline-secondary" href="{% url 'home' %}">Back</a>
+</form>
+{% endblock %}

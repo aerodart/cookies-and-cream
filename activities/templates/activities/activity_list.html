@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Activities{% endblock %}
+
+{% block content %}
+<h1 class="mb-3">Activities</h1>
+
+<div class="d-flex flex-wrap gap-2 mb-4">
+  {% if profile and profile.role == "staff" %}
+    <a class="btn btn-primary" href="{% url 'create_activity' %}">Create Activity</a>
+    <a class="btn btn-outline-primary" href="/dashboard/">Dashboard</a>
+  {% endif %}
+  <a class="btn btn-outline-primary" href="{% url 'activity_calendar' %}">View Calendar</a>
+</div>
+<p class="text-muted small">
+  Logged in: {{ user.is_authenticated }} |
+  Profile role: {% if profile %}{{ profile.role }}{% else %}None{% endif %}
+</p>
+
+<div class="list-group">
+  {% for activity in activities %}
+    <div class="list-group-item d-flex justify-content-between align-items-start">
+      <div>
+        <div class="fw-semibold">{{ activity.title }}</div>
+        <div class="text-muted small">
+          Date: {{ activity.date }} · Capacity: {{ activity.capacity }} · Registered: {{ activity.registrations.count }}
+        </div>
+      </div>
+
+      {% if profile and profile.role != "staff" %}
+        <a class="btn btn-sm btn-success"
+           href="{% url 'register_activity' activity.id %}">
+           Register
+        </a>
+      {% endif %}
+    </div>
+  {% empty %}
+    <div class="list-group-item">No activities yet.</div>
+  {% endfor %}
+</div>
+{% endblock %}

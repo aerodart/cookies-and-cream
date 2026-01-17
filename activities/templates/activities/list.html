@@ -1,0 +1,15 @@
+<h1>Activities</h1>
+
+<a href="{% url 'create_activity' %}">Create Activity</a>
+
+<ul>
+  {% for activity in activities %}
+    <li>
+      {{ activity.title }} |
+      {{ activity.date }} |
+      Capacity: {{ activity.capacity }}
+    </li>
+  {% empty %}
+    <li>No activities yet.</li>
+  {% endfor %}
+</ul>

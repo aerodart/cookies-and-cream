@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+<h1 class="mb-2">MINDS Activity Portal</h1>
+<p class="text-muted mb-4">Caregivers can sign up and register individuals for activities.</p>
+
+<div class="d-flex gap-2">
+  <a class="btn btn-primary" href="{% url 'login' %}">Caregiver Sign In</a>
+  <a class="btn btn-outline-primary" href="{% url 'caregiver_signup' %}">Caregiver Sign Up</a>
+</div>
+{% endblock %}

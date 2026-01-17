@@ -1,0 +1,33 @@
+/* Full-page background: use a gradient by default (looks good without needing an image) */
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #0b1020;
+}
+
+.page-bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(800px 400px at 20% 10%, rgba(99, 102, 241, 0.35), transparent 60%),
+    radial-gradient(700px 500px at 80% 30%, rgba(34, 197, 94, 0.25), transparent 60%),
+    linear-gradient(180deg, #0b1020 0%, #0a0f1f 100%);
+  z-index: -1;
+}
+
+/* Glassy nav */
+.navbar-glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Content card */
+.content-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+/* Make links look nicer */
+a { text-decoration: none; }
